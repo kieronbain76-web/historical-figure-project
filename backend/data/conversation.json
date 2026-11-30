@@ -1,0 +1,53 @@
+
+{
+    "character": "Henry VIII",
+    "startNode": "start",
+    "nodes": {
+        "start": {
+            "dialogue": "Greetings! I am Henry VIII. What would you like to know about me?",
+            "choices": [
+                {
+                    "text": "Personal life",
+                    "next": "personal_life"
+                },
+                {
+                    "text": "Achievements",
+                    "next": "achievements"
+                },
+                {
+                    "text": "Failures",
+                    "next": "failures"
+                }
+            ]
+        },
+        "personal_life": {
+            "dialogue": "My personal life was certainly eventful. What interests you most?",
+            "choices": [
+                {
+                    "text": "Your marriages",
+                    "next": "marriages"
+                },
+                {
+                    "text": "Your childhood",
+                    "next": "childhood"
+                }
+            ]
+        },
+        "achievements": {
+            "dialogue": "During my reign, I greatly expanded England's Royal Navy.",
+            "choices": []
+        },
+        "failures": {
+            "dialogue": "My military campaigns placed considerable strain on England's finances.",
+            "choices": []
+        },
+        "marriages": {
+            "dialogue": "I married six times during my lifetime.",
+            "choices": []
+        },
+        "childhood": {
+            "dialogue": "I was born in 1491, the second son of Henry VII.",
+            "choices": []
+        }
+    }
+}
