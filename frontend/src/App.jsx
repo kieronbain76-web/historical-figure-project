@@ -10,7 +10,7 @@ function App() {
     async function loadNode(nodeId) {
         try {
             const response = await fetch(
-                `http://localhost:3000/api/conversation/${nodeId}`
+                `api/conversation/${nodeId}`
             );
 
             if (!response.ok) {
