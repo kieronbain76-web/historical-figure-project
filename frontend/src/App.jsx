@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { fetchConversationNode } from "./api";
+import ChatMessage from "./components/ChatMessage";
 
 function App() {
     const [conversation, setConversation] = useState(null);
@@ -27,21 +28,32 @@ function App() {
         loadNode("start");
     }, []);
 
-    // Handle a conversation choice
-    async function selectChoice(nextNode) {
-        if (await loadNode(nextNode)) {
-            setHistory([...history, conversation.id]);
-        }
+    /**
+ * Loads the selected conversation branch and records
+ * the previous dialogue and user's choice.
+ */
+async function selectChoice(choice) {
+    if (await loadNode(choice.next)) {
+        setHistory(previous => [
+            ...previous,
+            {
+                node: conversation,
+                choice: choice.text
+            }
+        ]);
     }
+}
 
     // Return to the previous conversation node
-    async function goBack() {
-        const previousNode = history[history.length - 1];
+    function goBack() {
+    if (history.length === 0) return;
 
-        if (await loadNode(previousNode)) {
-            setHistory(history.slice(0, -1));
-        }
-    }
+    const previous = history[history.length - 1];
+
+    setConversation(previous.node);
+    setHistory(history.slice(0, -1));
+    setError("");
+}
 
     // Restart the conversation
     async function restart() {
@@ -58,7 +70,26 @@ function App() {
         <div>
             <h1>{conversation.character}</h1>
 
-            <p>{conversation.dialogue}</p>
+            <div className="conversation-history">
+    {history.map((entry, index) => (
+        <div key={index}>
+            <ChatMessage
+                sender={entry.node.character}
+                text={entry.node.dialogue}
+            />
+
+            <ChatMessage
+                sender="You"
+                text={entry.choice}
+            />
+        </div>
+    ))}
+
+    <ChatMessage
+        sender={conversation.character}
+        text={conversation.dialogue}
+    />
+</div>
 
             {error && <p>{error}</p>}
 
@@ -66,7 +97,7 @@ function App() {
                 {conversation.choices.map((choice, index) => (
                     <button
                         key={index}
-                        onClick={() => selectChoice(choice.next)}
+                        onClick={() => selectChoice(choice)}
                     >
                         {choice.text}
                     </button>
