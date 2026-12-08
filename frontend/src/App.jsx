@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { fetchConversationNode } from "./api";
 
 function App() {
     const [conversation, setConversation] = useState(null);
@@ -8,24 +9,18 @@ function App() {
 
     // Retrieve a conversation node from the backend
     async function loadNode(nodeId) {
-        try {
-            const response = await fetch(
-                `api/conversation/${nodeId}`
-            );
+    try {
+        const data = await fetchConversationNode(nodeId);
 
-            if (!response.ok) {
-                throw new Error("Failed to load conversation");
-            }
+        setConversation(data);
+        setError("");
 
-            const data = await response.json();
-            setConversation(data);
-            setError("");
-            return true;
-        } catch (error) {
-            setError(error.message);
-            return false;
-        }
+        return true;
+    } catch (error) {
+        setError(error.message);
+        return false;
     }
+}
 
     // Load the starting dialogue
     useEffect(() => {
