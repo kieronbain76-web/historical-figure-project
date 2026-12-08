@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { fetchConversationNode } from "./api";
 import ChatMessage from "./components/ChatMessage";
+import CharacterProfile from "./components/CharacterProfile";
+import "./App.css";
 
 function App() {
     const [conversation, setConversation] = useState(null);
@@ -62,60 +64,115 @@ async function selectChoice(choice) {
         }
     }
 
-    if (!conversation) {
-        return <p>{error || "Loading conversation..."}</p>;
+        if (!conversation) {
+        return (
+            <div className="startup-message">
+                {error || "Loading conversation..."}
+            </div>
+        );
     }
 
     return (
-        <div>
-            <h1>{conversation.character}</h1>
+        <div className="museum-app">
 
-            <div className="conversation-history">
-    {history.map((entry, index) => (
-        <div key={index}>
-            <ChatMessage
-                sender={entry.node.character}
-                text={entry.node.dialogue}
-            />
+            <header className="museum-header">
+                <span className="exhibition-label">
+                    The Tudor Exhibition
+                </span>
 
-            <ChatMessage
-                sender="You"
-                text={entry.choice}
-            />
-        </div>
-    ))}
+                <h1>History Unfolded</h1>
 
-    <ChatMessage
-        sender={conversation.character}
-        text={conversation.dialogue}
-    />
-</div>
+                <p>An interactive journey through history</p>
+            </header>
 
-            {error && <p>{error}</p>}
+            <main className="museum-layout">
 
-            <div>
-                {conversation.choices.map((choice, index) => (
-                    <button
-                        key={index}
-                        onClick={() => selectChoice(choice)}
+                <CharacterProfile
+                    character={conversation.character}
+                />
+
+                <section
+                    className="conversation-panel"
+                    aria-labelledby="court-heading"
+                >
+                    <div className="conversation-header">
+                        <h2 id="court-heading">
+                            The Royal Court
+                        </h2>
+                        <p>Speak with the King</p>
+                    </div>
+
+                    <div
+                        className="conversation-history"
+                        role="log"
+                        aria-label="Conversation transcript"
+                        tabIndex={0}
                     >
-                        {choice.text}
-                    </button>
-                ))}
-            </div>
+                        {history.map((entry, index) => (
+                            <div key={index} className="exchange">
 
-            <hr />
+                                <ChatMessage
+                                    sender={entry.node.character}
+                                    text={entry.node.dialogue}
+                                />
 
-            <button
-                onClick={goBack}
-                disabled={history.length === 0}
-            >
-                Back
-            </button>
+                                <ChatMessage
+                                    sender="You"
+                                    text={entry.choice}
+                                />
 
-            <button onClick={restart}>
-                Restart
-            </button>
+                            </div>
+                        ))}
+
+                        <ChatMessage
+                            sender={conversation.character}
+                            text={conversation.dialogue}
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="error-message" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    <div className="conversation-choices">
+                        <h3>What would you like to ask?</h3>
+
+                        {conversation.choices.map((choice, index) => (
+                            <button
+                                className="choice-button"
+                                key={index}
+                                onClick={() => selectChoice(choice)}
+                            >
+                                {choice.text}
+                                <span aria-hidden="true">›</span>
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="conversation-controls">
+                        <button
+                            onClick={goBack}
+                            disabled={history.length === 0}
+                        >
+                            ← Back
+                        </button>
+
+                        <button onClick={restart}>
+                            Restart ↻
+                        </button>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer className="museum-footer">
+                An interactive educational experience.
+                Dialogue is historically inspired and dramatised.
+            </footer>
+
         </div>
     );
 }
