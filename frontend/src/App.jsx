@@ -9,7 +9,27 @@ function App() {
     const [conversation, setConversation] = useState(null);
     const [history, setHistory] = useState([]);
     const [error, setError] = useState("");
+    const [unlockedArtefacts, setUnlockedArtefacts] = useState([]);
+    
+    /**
+ * Adds newly discovered artefacts to the visitor's collection,
+ * preventing duplicate discoveries.
+ *
+ * @param {Array} artefacts - Artefacts unlocked by a node.
+ */
+function unlockArtefacts(artefacts) {
+    setUnlockedArtefacts(previous => {
+        const newArtefacts = artefacts.filter(
+            artefact => !previous.some(
+                item => item.id === artefact.id
+            )
+        );
 
+        return [...previous, ...newArtefacts];
+    });
+}
+    
+    
     // Retrieve a conversation node from the backend
     async function loadNode(nodeId) {
     try {
@@ -17,6 +37,11 @@ function App() {
 
         setConversation(data);
         setError("");
+
+        // Collect artefacts unlocked by this node
+        if (data.artefacts?.length > 0) {
+            unlockArtefacts(data.artefacts);
+        }
 
         return true;
     } catch (error) {
@@ -63,6 +88,42 @@ async function selectChoice(choice) {
             setHistory([]);
         }
     }
+
+
+    /**
+ * Generates available conversation choices based on
+ * the current node and previously discovered artefacts.
+ *
+ * @returns {Array} Available conversation choices.
+ */
+function getAvailableChoices() {
+    const choices = [...conversation.choices];
+
+    // Unlock the Artefacts menu 
+    if (
+        conversation.id === "start" &&
+        unlockedArtefacts.length > 0
+    ) {
+        choices.push({
+            text: `Artefacts (${unlockedArtefacts.length})`,
+            next: "artefacts"
+        });
+    }
+
+    // Generate choices for every discovered artefact
+    if (conversation.id === "artefacts") {
+        const artefactChoices = unlockedArtefacts.map(artefact => ({
+            text: `Tell me about: ${artefact.title}`,
+            next: artefact.next
+        }));
+
+        return [...artefactChoices, ...choices];
+    }
+
+    return choices;
+}
+
+
 
         if (!conversation) {
         return (
@@ -139,7 +200,7 @@ async function selectChoice(choice) {
                     <div className="conversation-choices">
                         <h3>What would you like to ask?</h3>
 
-                        {conversation.choices.map((choice, index) => (
+                        {getAvailableChoices().map((choice, index) => (
                             <button
                                 className="choice-button"
                                 key={index}

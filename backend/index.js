@@ -1,4 +1,4 @@
-
+const artefacts = require("./data/artefacts.json");
 const express = require("express");
 const cors = require("cors");
 const conversation = require("./data/conversation.json");
@@ -17,6 +17,24 @@ app.get("/api/test", (req, res) => {
     });
 });
 
+/**
+ * Retrieves the artefacts unlocked by a conversation node.
+ *
+ * @param {Object} node - The conversation node.
+ * @returns {Array} The associated artefact information.
+ */
+function getNodeArtefacts(node) {
+    const ids = node.unlockArtefacts || [];
+
+    return ids
+        .filter(id => Object.hasOwn(artefacts, id))
+        .map(id => ({
+            id: id,
+            ...artefacts[id]
+        }));
+}
+
+
 // Start a conversation
 app.get("/api/conversation/start", (req, res) => {
     const startId = conversation.startNode;
@@ -24,7 +42,8 @@ app.get("/api/conversation/start", (req, res) => {
     res.json({
         character: conversation.character,
         id: startId,
-        ...conversation.nodes[startId]
+        ...conversation.nodes[startId],
+        artefacts: getNodeArtefacts(conversation.nodes[startId])
     });
 });
 
@@ -41,7 +60,8 @@ app.get("/api/conversation/:id", (req, res) => {
     res.json({
         character: conversation.character,
         id: nodeId,
-        ...conversation.nodes[nodeId]
+        ...conversation.nodes[nodeId],
+        artefacts: getNodeArtefacts(conversation.nodes[nodeId])
     });
 });
 

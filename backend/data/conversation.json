@@ -34,11 +34,21 @@
         },
         "childhood": {
             "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "patent_office": {
             "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
@@ -59,15 +69,31 @@
         },
         "relativity": {
             "dialogue": "My special theory of relativity challenged the idea that time and space are absolute. Time can pass differently for observers moving relative to one another.",
-            "choices": []
+            "unlockArtefacts": ["relativity_paper"],
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "mass_energy": {
             "dialogue": "E = mc² describes the relationship between mass and energy. Even a small amount of mass corresponds to an enormous amount of energy.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "nobel_prize": {
             "dialogue": "Many people assume I received my Nobel Prize for relativity. In fact, my 1921 prize particularly recognised my work on the photoelectric effect.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "challenges": {
             "dialogue": "Not every idea I pursued was successful, and not every scientist agreed with me. Even in science, disagreement can be valuable.",
@@ -84,11 +110,77 @@
         },
         "quantum_debate": {
             "dialogue": "Although I helped develop quantum theory, I questioned whether its description of reality was complete. Niels Bohr and I debated these ideas extensively.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
         "unified_theory": {
             "dialogue": "I spent much of my later life attempting to develop a unified theory of gravitation and electromagnetism. I never completed that ambition.",
-            "choices": []
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
+        },
+        "artefacts": {
+            "dialogue": "Ah, I see you have made some discoveries during your visit! Which of these artefacts would you like to discuss in more detail?",
+            "choices": [
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
+        },
+        "artefact_relativity": {
+            "dialogue": "Ah, you've discovered my paper on special relativity! Would you like to explore some of the ideas behind it?",
+            "choices": [
+                {
+                    "text": "Tell me more about time dilation",
+                    "next": "time_dilation"
+                },
+                {
+                    "text": "Why is the speed of light important?",
+                    "next": "speed_of_light"
+                },
+                {
+                    "text": "Return to artefacts",
+                    "next": "artefacts"
+                },
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
+        },
+        "time_dilation": {
+            "dialogue": "Time is not universal. Clocks moving relative to an observer can be measured to run more slowly. This phenomenon is known as time dilation.",
+            "choices": [
+                {
+                    "text": "Return to the relativity paper",
+                    "next": "artefact_relativity"
+                },
+                {
+                    "text": "Return to artefacts",
+                    "next": "artefacts"
+                }
+            ]
+        },
+        "speed_of_light": {
+            "dialogue": "The speed of light in a vacuum is the same for all inertial observers, regardless of their relative motion. This is one of the fundamental principles of special relativity.",
+            "choices": [
+                {
+                    "text": "Return to the relativity paper",
+                    "next": "artefact_relativity"
+                },
+                {
+                    "text": "Return to artefacts",
+                    "next": "artefacts"
+                }
+            ]
         }
     }
 }
