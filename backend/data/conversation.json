@@ -1,52 +1,93 @@
-
 {
-    "character": "Henry VIII",
+    "character": "Albert Einstein",
     "startNode": "start",
     "nodes": {
         "start": {
-            "dialogue": "Greetings! I am Henry VIII. What would you like to know about me?",
+            "dialogue": "Ah, a curious mind! Welcome to my study. I am Albert Einstein. What would you like to explore together?",
             "choices": [
                 {
                     "text": "Personal life",
                     "next": "personal_life"
                 },
                 {
-                    "text": "Achievements",
-                    "next": "achievements"
+                    "text": "Scientific discoveries",
+                    "next": "discoveries"
                 },
                 {
-                    "text": "Failures",
-                    "next": "failures"
+                    "text": "Challenges and controversies",
+                    "next": "challenges"
                 }
             ]
         },
         "personal_life": {
-            "dialogue": "My personal life was certainly eventful. What interests you most?",
+            "dialogue": "There is more to my life than equations and theories. Where would you like to begin?",
             "choices": [
                 {
-                    "text": "Your marriages",
-                    "next": "marriages"
+                    "text": "What was your childhood like?",
+                    "next": "childhood"
                 },
                 {
-                    "text": "Your childhood",
-                    "next": "childhood"
+                    "text": "What did you do before becoming famous?",
+                    "next": "patent_office"
                 }
             ]
         },
-        "achievements": {
-            "dialogue": "During my reign, I greatly expanded England's Royal Navy.",
-            "choices": []
-        },
-        "failures": {
-            "dialogue": "My military campaigns placed considerable strain on England's finances.",
-            "choices": []
-        },
-        "marriages": {
-            "dialogue": "I married six times during my lifetime.",
-            "choices": []
-        },
         "childhood": {
-            "dialogue": "I was born in 1491, the second son of Henry VII.",
+            "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
+            "choices": []
+        },
+        "patent_office": {
+            "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
+            "choices": []
+        },
+        "discoveries": {
+            "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
+            "choices": [
+                {
+                    "text": "Explain your theory of relativity",
+                    "next": "relativity"
+                },
+                {
+                    "text": "What does E = mc² mean?",
+                    "next": "mass_energy"
+                },
+                {
+                    "text": "Why did you win the Nobel Prize?",
+                    "next": "nobel_prize"
+                }
+            ]
+        },
+        "relativity": {
+            "dialogue": "My special theory of relativity challenged the idea that time and space are absolute. Time can pass differently for observers moving relative to one another.",
+            "choices": []
+        },
+        "mass_energy": {
+            "dialogue": "E = mc² describes the relationship between mass and energy. Even a small amount of mass corresponds to an enormous amount of energy.",
+            "choices": []
+        },
+        "nobel_prize": {
+            "dialogue": "Many people assume I received my Nobel Prize for relativity. In fact, my 1921 prize particularly recognised my work on the photoelectric effect.",
+            "choices": []
+        },
+        "challenges": {
+            "dialogue": "Not every idea I pursued was successful, and not every scientist agreed with me. Even in science, disagreement can be valuable.",
+            "choices": [
+                {
+                    "text": "Did you disagree with other scientists?",
+                    "next": "quantum_debate"
+                },
+                {
+                    "text": "Were there problems you could never solve?",
+                    "next": "unified_theory"
+                }
+            ]
+        },
+        "quantum_debate": {
+            "dialogue": "Although I helped develop quantum theory, I questioned whether its description of reality was complete. Niels Bohr and I debated these ideas extensively.",
+            "choices": []
+        },
+        "unified_theory": {
+            "dialogue": "I spent much of my later life attempting to develop a unified theory of gravitation and electromagnetism. I never completed that ambition.",
             "choices": []
         }
     }

@@ -10,27 +10,28 @@ function CharacterProfile({ character }) {
         <aside className="character-profile">
             <img
                 className="character-portrait"
-                src="/Portrait_of_King_Henry_VIII.jpg"
-                alt="Painted portrait of King Henry VIII"
+                src="/Einstein_picture.jpg"
+                alt="Photographic portrait of Albert Einstein"
             />
 
             <h2>{character}</h2>
 
             <p className="character-dates">
-                1491 – 1547
+                1879 – 1955
             </p>
 
             <div className="character-details">
-                <h3>House of Tudor</h3>
-                <p>King of England</p>
-                <p>Reign: 1509–1547</p>
+                <h3>Theoretical Physicist</h3>
+                <p>German-born scientist</p>
+                <p>Nobel Prize in Physics, 1921</p>
             </div>
 
             <p className="character-description">
-                Explore the life, decisions and legacy
-                of one of England's most famous monarchs.
+                Explore the life, discoveries and ideas
+                of one of history's most influential
+                scientists.
             </p>
-
+            
         </aside>
     );
 }
