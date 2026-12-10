@@ -77,12 +77,12 @@ async function selectChoice(choice) {
 
             <header className="museum-header">
                 <span className="exhibition-label">
-                    The Tudor Exhibition
+                    The Einstein Exhibition
                 </span>
 
                 <h1>History Unfolded</h1>
 
-                <p>An interactive journey through history</p>
+                <p>An interactive journey through science and history</p>
             </header>
 
             <main className="museum-layout">
@@ -97,9 +97,9 @@ async function selectChoice(choice) {
                 >
                     <div className="conversation-header">
                         <h2 id="court-heading">
-                            The Royal Court
+                            Einstein's Study
                         </h2>
-                        <p>Speak with the King</p>
+                        <p>Speak with Einstein</p>
                     </div>
 
                     <div
