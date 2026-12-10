@@ -1,0 +1,9 @@
+{
+    "relativity_paper": {
+        "title": "1905 Relativity Paper",
+        "year": "1905",
+        "description": "The scientific paper that introduced Einstein's special theory of relativity.",
+        "image": "/artefacts/relativity-paper.jpg",
+        "next": "artefact_relativity"
+    }
+}
