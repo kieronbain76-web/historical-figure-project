@@ -5,6 +5,7 @@ import ChatMessage from "./components/ChatMessage";
 import CharacterProfile from "./components/CharacterProfile";
 import "./App.css";
 import ArtefactNotification from "./components/ArtefactNotification";
+import ArtefactCollection from "./components/ArtefactCollection";
 
 function App() {
     const [conversation, setConversation] = useState(null);
@@ -184,9 +185,19 @@ function getAvailableChoices() {
 
             <main className="museum-layout">
 
-                <CharacterProfile
-                    character={conversation.character}
-                />
+                <div className="museum-sidebar">
+
+                    <CharacterProfile
+                        character={conversation.character}
+                    />
+
+                    <ArtefactCollection
+                        artefacts={unlockedArtefacts}
+                        total={conversation.totalArtefacts || 0}
+                        onSelect={selectChoice}
+                    />
+
+                </div>
 
                 <section
                     className="conversation-panel"

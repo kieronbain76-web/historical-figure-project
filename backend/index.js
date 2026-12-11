@@ -40,10 +40,11 @@ app.get("/api/conversation/start", (req, res) => {
     const startId = conversation.startNode;
 
     res.json({
-        character: conversation.character,
-        id: startId,
-        ...conversation.nodes[startId],
-        artefacts: getNodeArtefacts(conversation.nodes[startId])
+    character: conversation.character,
+    id: startId,
+    ...conversation.nodes[startId],
+    artefacts: getNodeArtefacts(conversation.nodes[startId]),
+    totalArtefacts: Object.keys(artefacts).length
     });
 });
 
@@ -58,11 +59,12 @@ app.get("/api/conversation/:id", (req, res) => {
     }
 
     res.json({
-        character: conversation.character,
-        id: nodeId,
-        ...conversation.nodes[nodeId],
-        artefacts: getNodeArtefacts(conversation.nodes[nodeId])
-    });
+    character: conversation.character,
+    id: nodeId,
+    ...conversation.nodes[nodeId],
+    artefacts: getNodeArtefacts(conversation.nodes[nodeId]),
+    totalArtefacts: Object.keys(artefacts).length
+});
 });
 
 // Start the server

@@ -362,3 +362,179 @@
 .conversation-controls {
     flex-wrap: wrap;
 }
+
+/* Museum sidebar */
+
+.museum-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Artefact collection */
+
+.artefact-collection {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.artefact-collection h2 {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+/* Discovery tracker */
+
+.discovery-counter {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.discovery-progress {
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.discovery-progress::-webkit-progress-bar {
+    background: var(--surface);
+}
+
+.discovery-progress::-webkit-progress-value {
+    background: var(--gold);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.discovery-progress::-moz-progress-bar {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.discovery-percentage {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0 20px;
+}
+
+/* Discovered artefact cards */
+
+.collection-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.collection-item summary {
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.collection-item summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.collection-item[open] {
+    border-color: var(--gold);
+}
+
+.collection-item img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 4px;
+    margin-top: 12px;
+    background: var(--background);
+}
+
+.collection-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.collection-item .artefact-year {
+    color: var(--gold);
+}
+
+.collection-item a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* Ask about an artefact */
+
+.artefact-discuss {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+    min-height: 44px;
+}
+
+.artefact-discuss:hover {
+    background: var(--panel);
+    border-color: var(--gold);
+}
+
+/* Undiscovered artefacts */
+
+.locked-artefact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border-style: dashed;
+}
+
+.locked-artefact p {
+    margin: 0;
+}
+
+.locked-artefact small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.collection-complete {
+    text-align: center;
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* Reduced-motion support */
+
+.reduced-motion .discovery-progress::-webkit-progress-value {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discovery-progress::-webkit-progress-value {
+        transition: none;
+    }
+}
