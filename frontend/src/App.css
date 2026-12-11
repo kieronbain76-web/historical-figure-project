@@ -282,3 +282,83 @@
         transition: none;
     }
 }
+
+/* Artefact discovery notification */
+
+.artefact-notification {
+    background: #25231e;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.artefact-label {
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.artefact-notification h3 {
+    color: var(--text);
+    margin: 8px 0;
+}
+
+.artefact-notification p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Discovery animation */
+
+.artefact-notifications {
+    animation: artefactDiscovery 4.5s ease forwards;
+}
+
+@keyframes artefactDiscovery {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    9% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    89% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/*  accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .artefact-notifications {
+        animation: none;
+    }
+}
+
+/*reduced-motion accessibility setting */
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+
+/* for smaller screens */
+.conversation-controls {
+    flex-wrap: wrap;
+}

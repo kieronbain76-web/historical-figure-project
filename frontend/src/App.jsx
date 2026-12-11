@@ -4,13 +4,17 @@ import { fetchConversationNode } from "./api";
 import ChatMessage from "./components/ChatMessage";
 import CharacterProfile from "./components/CharacterProfile";
 import "./App.css";
+import ArtefactNotification from "./components/ArtefactNotification";
 
 function App() {
     const [conversation, setConversation] = useState(null);
     const [history, setHistory] = useState([]);
     const [error, setError] = useState("");
     const [unlockedArtefacts, setUnlockedArtefacts] = useState([]);
-    
+    const [newArtefacts, setNewArtefacts] = useState([]);
+    const [soundEnabled, setSoundEnabled] = useState(true);
+    const [motionEnabled, setMotionEnabled] = useState( () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
     /**
  * Adds newly discovered artefacts to the visitor's collection,
  * preventing duplicate discoveries.
@@ -38,9 +42,28 @@ function unlockArtefacts(artefacts) {
         setConversation(data);
         setError("");
 
-        // Collect artefacts unlocked by this node
-        if (data.artefacts?.length > 0) {
-            unlockArtefacts(data.artefacts);
+        // Identify artefacts that have not already been discovered
+        const discovered = (data.artefacts || []).filter(
+            artefact => !unlockedArtefacts.some(
+                item => item.id === artefact.id
+            )
+        );
+
+        // Display notifications for new discoveries
+        setNewArtefacts(discovered);
+
+        if (discovered.length > 0) {
+            unlockArtefacts(discovered);
+
+            // Play the discovery sound
+            if (soundEnabled) {
+                const sound = new Audio("/sounds/discovery.wav");
+                sound.volume = 0.4;
+
+                sound.play().catch(error => {
+                    console.warn("Discovery sound unavailable", error);
+                });
+            }
         }
 
         return true;
@@ -54,6 +77,17 @@ function unlockArtefacts(artefacts) {
     useEffect(() => {
         loadNode("start");
     }, []);
+
+    // dismisses discovery notifications
+    useEffect(() => {
+    if (newArtefacts.length === 0) return;
+
+    const timer = setTimeout(() => {
+        setNewArtefacts([]);
+    }, 4500);
+
+    return () => clearTimeout(timer);
+}, [newArtefacts]);
 
     /**
  * Loads the selected conversation branch and records
@@ -80,7 +114,9 @@ async function selectChoice(choice) {
     setConversation(previous.node);
     setHistory(history.slice(0, -1));
     setError("");
+    setNewArtefacts([]);
 }
+
 
     // Restart the conversation
     async function restart() {
@@ -134,7 +170,7 @@ function getAvailableChoices() {
     }
 
     return (
-        <div className="museum-app">
+        <div className={`museum-app ${motionEnabled ? "" : "reduced-motion"}`}>
 
             <header className="museum-header">
                 <span className="exhibition-label">
@@ -196,7 +232,16 @@ function getAvailableChoices() {
                             {error}
                         </p>
                     )}
-
+                    {newArtefacts.length > 0 && (
+                        <div className="artefact-notifications">
+                            {newArtefacts.map(artefact => (
+                                <ArtefactNotification
+                                    key={artefact.id}
+                                    artefact={artefact}
+                                />
+                            ))}
+                        </div>
+                    )}
                     <div className="conversation-choices">
                         <h3>What would you like to ask?</h3>
 
@@ -218,6 +263,20 @@ function getAvailableChoices() {
                             disabled={history.length === 0}
                         >
                             ← Back
+                        </button>
+                        
+                        <button
+                            onClick={() => setSoundEnabled(previous => !previous)}
+                            aria-pressed={soundEnabled}
+                        >
+                            {soundEnabled ? "Sound: On" : "Sound: Off"}
+                        </button>
+
+                        <button
+                            onClick={() => setMotionEnabled(previous => !previous)}
+                            aria-pressed={motionEnabled}
+                        >
+                            {motionEnabled ? "Motion: On" : "Motion: Off"}
                         </button>
 
                         <button onClick={restart}>
