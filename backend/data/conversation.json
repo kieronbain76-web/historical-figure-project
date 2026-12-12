@@ -31,6 +31,7 @@
                     "next": "patent_office"
                 }
             ]
+        },
         "childhood": {
     "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
     "choices": [
