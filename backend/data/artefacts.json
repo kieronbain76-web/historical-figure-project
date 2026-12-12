@@ -5,5 +5,14 @@
         "description": "The scientific paper that introduced Einstein's special theory of relativity.",
         "image": "/artefacts/relativity-paper.jpg",
         "next": "artefact_relativity"
-    }
+    },
+"compass": {
+    "title": "Magnetic Compass",
+    "year": "c. 1884",
+    "description": "A compass representing the childhood experience that fascinated Einstein with forces that could not be directly seen.",
+    "image": "/artefacts/compass.jpg",
+    "next": "artefact_compass"
 }
+}
+
+    
