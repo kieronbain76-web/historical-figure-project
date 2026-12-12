@@ -31,16 +31,19 @@
                     "next": "patent_office"
                 }
             ]
-        },
         "childhood": {
-            "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
-            "choices": [
-                {
-                    "text": "Return to main topics",
-                    "next": "start"
-                }
-            ]
+    "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
+    "choices": [
+        {
+            "text": "What first sparked your curiosity about science?",
+            "next": "compass_story"
         },
+        {
+            "text": "Return to main topics",
+            "next": "start"
+        }
+    ]
+},
         "patent_office": {
             "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
             "choices": [
