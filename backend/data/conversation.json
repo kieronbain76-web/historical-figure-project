@@ -31,109 +31,114 @@
                     "next": "patent_office"
                 }
             ]
+        },
         "childhood": {
-    "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
-    "choices": [
-        {
-            "text": "What first sparked your curiosity about science?",
-            "next": "compass_story"
+            "dialogue": "I was born in Ulm, Germany, in 1879. From a young age, I developed an interest in mathematics, science and music.",
+            "choices": [
+                {
+                    "text": "What first sparked your curiosity about science?",
+                    "next": "compass_story"
+                },
+                {
+                    "text": "Return to personal life",
+                    "next": "personal_life"
+                },
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
-        {
-            "text": "Return to main topics",
-            "next": "start"
-        }
-    ]
-},
-"compass_story": {
-    "dialogue": "One of my earliest memories of wonder came from a magnetic compass I encountered when I was about four or five years old. No matter how I turned it, the needle seemed determined to point in the same direction. I could see nothing pushing or pulling it, yet something was clearly at work. That fascinated me.",
-    "unlockArtefacts": ["compass"],
-    "choices": [
-        {
-            "text": "Why did that fascinate you so much?",
-            "next": "compass_invisible_forces"
+        "compass_story": {
+            "dialogue": "One of my earliest memories of wonder came from a magnetic compass I encountered when I was about four or five years old. No matter how I turned it, the needle seemed determined to point in the same direction. I could see nothing pushing or pulling it, yet something was clearly at work. That fascinated me.",
+            "unlockArtefacts": ["compass"],
+            "choices": [
+                {
+                    "text": "Why did that fascinate you so much?",
+                    "next": "compass_invisible_forces"
+                },
+                {
+                    "text": "Did that experience influence how you thought about science?",
+                    "next": "compass_curiosity"
+                },
+                {
+                    "text": "Return to childhood",
+                    "next": "childhood"
+                }
+            ]
         },
-        {
-            "text": "Did that experience influence how you thought about science?",
-            "next": "compass_curiosity"
+        "compass_invisible_forces": {
+            "dialogue": "It suggested to me that nature could be governed by things we cannot immediately see. The compass needle behaved in an orderly way even though the cause was invisible to me. As a child, I found the idea that something might exist behind what we directly observe deeply intriguing.",
+            "choices": [
+                {
+                    "text": "Did you immediately understand magnetism?",
+                    "next": "compass_magnetism"
+                },
+                {
+                    "text": "Go back to the compass story",
+                    "next": "compass_story"
+                }
+            ]
         },
-        {
-            "text": "Return to childhood",
-            "next": "childhood"
-        }
-    ]
-},
-
-"compass_invisible_forces": {
-    "dialogue": "It suggested to me that nature could be governed by things we cannot immediately see. The compass needle behaved in an orderly way even though the cause was invisible to me. As a child, I found the idea that something might exist behind what we directly observe deeply intriguing.",
-    "choices": [
-        {
-            "text": "Did you immediately understand magnetism?",
-            "next": "compass_magnetism"
+        "compass_magnetism": {
+            "dialogue": "Oh, certainly not! I was only a child. I did not yet understand the physics of magnetism. What mattered was the mystery: the needle behaved as though it were responding to something that I could not see. The explanation came later; the questions came first.",
+            "choices": [
+                {
+                    "text": "Did that curiosity stay with you?",
+                    "next": "compass_curiosity"
+                },
+                {
+                    "text": "Go back to the compass story",
+                    "next": "compass_story"
+                }
+            ]
         },
-        {
-            "text": "Go back to the compass story",
-            "next": "compass_story"
-        }
-    ]
-},
-
-"compass_magnetism": {
-    "dialogue": "Oh, certainly not! I was only a child. I did not yet understand the physics of magnetism. What mattered was the mystery: the needle behaved as though it were responding to something that I could not see. The explanation came later; the questions came first.",
-    "choices": [
-        {
-            "text": "Did that curiosity stay with you?",
-            "next": "compass_curiosity"
+        "compass_curiosity": {
+            "dialogue": "That sense of curiosity certainly stayed with me. I became interested in looking beyond appearances and asking what principles might explain what we observe. I would not say that one childhood compass determined my later work, but the experience remained a vivid example of the kind of mystery that drew me toward science.",
+            "choices": [
+                {
+                    "text": "Tell me about the compass again",
+                    "next": "compass_story"
+                },
+                {
+                    "text": "Return to childhood",
+                    "next": "childhood"
+                },
+                {
+                    "text": "Return to artefacts",
+                    "next": "artefacts"
+                },
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
-        {
-            "text": "Go back to the compass story",
-            "next": "compass_story"
-        }
-    ]
-},
-
-"compass_curiosity": {
-    "dialogue": "That sense of curiosity certainly stayed with me. I became interested in looking beyond appearances and asking what principles might explain what we observe. I would not say that one childhood compass determined my later work, but the experience remained a vivid example of the kind of mystery that drew me toward science.",
-    "choices": [
-        {
-            "text": "Tell me about the compass again",
-            "next": "compass_story"
+        "artefact_compass": {
+            "dialogue": "Ah, the compass. It may look like a simple object, but it reminds me of one of my earliest encounters with a scientific mystery. As a young child, I was astonished that its needle responded to an influence I could not see. What would you like to explore?",
+            "choices": [
+                {
+                    "text": "Why was the invisible force so interesting?",
+                    "next": "compass_invisible_forces"
+                },
+                {
+                    "text": "Did you understand magnetism at the time?",
+                    "next": "compass_magnetism"
+                },
+                {
+                    "text": "How did this relate to your curiosity?",
+                    "next": "compass_curiosity"
+                },
+                {
+                    "text": "Return to artefacts",
+                    "next": "artefacts"
+                },
+                {
+                    "text": "Return to main topics",
+                    "next": "start"
+                }
+            ]
         },
-        {
-            "text": "Return to childhood",
-            "next": "childhood"
-        },
-        {
-            "text": "Return to main topics",
-            "next": "start"
-        }
-    ]
-},
-
-"artefact_compass": {
-    "dialogue": "Ah, the compass. It may look like a simple object, but it reminds me of one of my earliest encounters with a scientific mystery. As a young child, I was astonished that its needle responded to an influence I could not see. What would you like to explore?",
-    "choices": [
-        {
-            "text": "Why was the invisible force so interesting?",
-            "next": "compass_invisible_forces"
-        },
-        {
-            "text": "Did you understand magnetism at the time?",
-            "next": "compass_magnetism"
-        },
-        {
-            "text": "How did this relate to your curiosity?",
-            "next": "compass_curiosity"
-        },
-        {
-            "text": "Return to artefacts",
-            "next": "artefacts"
-        },
-        {
-            "text": "Return to main topics",
-            "next": "start"
-        }
-    ]
-},
         "patent_office": {
             "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
             "choices": [
