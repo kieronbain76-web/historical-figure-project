@@ -195,7 +195,28 @@
         }
     ]
 },
-        "discoveries": {
+       "patent_physics": {
+    "dialogue": "Although the Patent Office was my day job, physics remained one of my greatest interests. I worked on scientific problems outside my office hours, often discussing ideas with friends. In 1905, while still employed at the Patent Office, I published several papers that would become some of my most important work.",
+    "choices": [
+        {
+            "text": "What was so important about 1905?",
+            "next": "miracle_year"
+        },
+        {
+            "text": "Who did you discuss your ideas with?",
+            "next": "bern_life"
+        },
+        {
+            "text": "Tell me about special relativity",
+            "next": "relativity"
+        },
+        {
+            "text": "Return to the Patent Office",
+            "next": "patent_office"
+        }
+    ]
+},
+          "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
                 {
