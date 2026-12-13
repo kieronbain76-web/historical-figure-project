@@ -254,6 +254,23 @@
         }
     ]
 },
+        "olympia_academy": {
+    "dialogue": "The Olympia Academy was the playful name my friends and I gave to our informal discussion group in Bern. Maurice Solovine, Conrad Habicht and I met regularly to read and debate works on science and philosophy. Despite the grand name, it was simply a small group of friends exchanging ideas.",
+    "choices": [
+        {
+            "text": "Did these discussions influence your scientific thinking?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Tell me more about life in Bern",
+            "next": "bern_life"
+        },
+        {
+            "text": "Return to the Patent Office",
+            "next": "patent_office"
+        }
+    ]
+},
           "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
