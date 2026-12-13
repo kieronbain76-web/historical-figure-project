@@ -67,7 +67,12 @@ app.get("/api/conversation/:id", (req, res) => {
 });
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+// Start the server, but only when this file is run directly (not by the tests)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
+
