@@ -13,6 +13,13 @@
     "image": "/artefacts/compass.jpg",
     "next": "artefact_compass"
 }
+},
+"patent_office_photo": {
+    "title": "Swiss Patent Office",
+    "year": "1902–1909",
+    "description": "A historical image representing Einstein's years working at the Swiss Patent Office in Bern, where he examined patent applications while continuing his scientific work.",
+    "image": "/artefacts/patent-office.jpg",
+    "next": "artefact_patent_office"
 }
 
     
