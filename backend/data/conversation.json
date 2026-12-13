@@ -164,6 +164,24 @@
         }
     ]
 },
+        "patent_work": {
+    "dialogue": "My work involved examining applications for inventions and deciding whether their ideas were sufficiently original to deserve a patent. It required me to study technical descriptions carefully and understand how different devices were supposed to work.",
+    "unlockArtefacts": ["patent_office_photo"],
+    "choices": [
+        {
+            "text": "Did the job influence how you approached problems?",
+            "next": "patent_problem_solving"
+        },
+        {
+            "text": "Did you still have time for physics?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Return to the Patent Office",
+            "next": "patent_office"
+        }
+    ]
+},
         "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
