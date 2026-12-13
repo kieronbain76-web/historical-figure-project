@@ -216,6 +216,23 @@
         }
     ]
 },
+        "miracle_year": {
+    "dialogue": "The year 1905 later became known as my 'annus mirabilis', or miracle year. During that year, I published important papers on the photoelectric effect, Brownian motion, special relativity, and the relationship between mass and energy, all while I was still working at the Patent Office.",
+    "choices": [
+        {
+            "text": "Tell me about special relativity",
+            "next": "relativity"
+        },
+        {
+            "text": "How did you manage this while working at the Patent Office?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Return to the Patent Office",
+            "next": "patent_office"
+        }
+    ]
+},
           "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
