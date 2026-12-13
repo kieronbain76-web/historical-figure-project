@@ -182,6 +182,19 @@
         }
     ]
 },
+       "patent_problem_solving": {
+    "dialogue": "The work demanded that I understand the essential idea behind an invention rather than simply accept its description. It suited my habit of reducing complicated problems to their basic principles, although my scientific work remained separate from my official duties.",
+    "choices": [
+        {
+            "text": "What physics were you working on?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Return to your Patent Office work",
+            "next": "patent_work"
+        }
+    ]
+},
         "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
