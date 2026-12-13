@@ -139,15 +139,31 @@
                 }
             ]
         },
-        "patent_office": {
-            "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
-            "choices": [
-                {
-                    "text": "Return to main topics",
-                    "next": "start"
-                }
-            ]
+      "patent_office": {
+    "dialogue": "In 1902, I began working at the Swiss Patent Office in Bern. Alongside examining inventions, I spent my spare time developing ideas about physics.",
+    "choices": [
+        {
+            "text": "What did you actually do at the Patent Office?",
+            "next": "patent_work"
         },
+        {
+            "text": "Did you work on physics while you were there?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "What was your life in Bern like?",
+            "next": "bern_life"
+        },
+        {
+            "text": "Return to personal life",
+            "next": "personal_life"
+        },
+        {
+            "text": "Return to main topics",
+            "next": "start"
+        }
+    ]
+},
         "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
