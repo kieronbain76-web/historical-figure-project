@@ -233,6 +233,27 @@
         }
     ]
 },
+        "bern_life": {
+    "dialogue": "Life in Bern gave me opportunities to discuss science and philosophy outside my work at the Patent Office. I regularly met with my friends Maurice Solovine and Conrad Habicht. We jokingly called our discussion group the 'Olympia Academy', and spent many evenings debating ideas from science, philosophy and literature.",
+    "choices": [
+        {
+            "text": "What was the Olympia Academy?",
+            "next": "olympia_academy"
+        },
+        {
+            "text": "What physics were you working on at the time?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Return to the Patent Office",
+            "next": "patent_office"
+        },
+        {
+            "text": "Return to main topics",
+            "next": "start"
+        }
+    ]
+},
           "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
