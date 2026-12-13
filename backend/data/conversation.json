@@ -271,6 +271,31 @@
         }
     ]
 },
+        "artefact_patent_office": {
+    "dialogue": "This image represents the Swiss Patent Office in Bern, where I worked from 1902 until 1909. My job involved examining patent applications and assessing technical inventions. During these years, I continued working on physics outside my official duties, including the ideas that contributed to my papers of 1905.",
+    "choices": [
+        {
+            "text": "What did you do at the Patent Office?",
+            "next": "patent_work"
+        },
+        {
+            "text": "What physics were you working on?",
+            "next": "patent_physics"
+        },
+        {
+            "text": "Tell me about your life in Bern",
+            "next": "bern_life"
+        },
+        {
+            "text": "Return to artefacts",
+            "next": "artefacts"
+        },
+        {
+            "text": "Return to main topics",
+            "next": "start"
+        }
+    ]
+},
           "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
