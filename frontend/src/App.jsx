@@ -76,8 +76,10 @@ function unlockArtefacts(artefacts) {
 
     // Load the starting dialogue
     useEffect(() => {
-        loadNode("start");
-    }, []);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- only runs once when the app opens
+    loadNode("start");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only want this to run once
+}, []);
 
     // dismisses discovery notifications
     useEffect(() => {
