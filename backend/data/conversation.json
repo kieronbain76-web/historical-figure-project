@@ -361,6 +361,27 @@
         }
     ]
 },
+        "music_mozart": {
+    "dialogue": "Mozart became one of my favourite composers. I admired the clarity and beauty of his music and particularly enjoyed playing his violin sonatas. I also appreciated other composers, including Bach, but Mozart held a special place in my musical life.",
+    "choices": [
+        {
+            "text": "Why was music important to you?",
+            "next": "music_importance"
+        },
+        {
+            "text": "When did you start playing the violin?",
+            "next": "violin_childhood"
+        },
+        {
+            "text": "Return to music",
+            "next": "music"
+        },
+        {
+            "text": "Return to personal life",
+            "next": "personal_life"
+        }
+    ]
+},
         "artefact_violin": {
     "dialogue": "The violin was a lifelong companion to me. I began learning as a child and continued playing throughout my adult life. Music, particularly the works of Mozart, became an important source of enjoyment and remained part of my life alongside my scientific work.",
     "choices": [
