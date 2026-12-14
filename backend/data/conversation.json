@@ -322,6 +322,24 @@
         }
     ]
 },
+        "violin_childhood": {
+    "dialogue": "I began learning the violin as a child, encouraged by my mother, who was a musician herself. At first I did not enjoy the structured lessons very much, but my attitude changed as I grew older and discovered music that genuinely interested me.",
+    "unlockArtefacts": ["violin"],
+    "choices": [
+        {
+            "text": "Why did music become important to you?",
+            "next": "music_importance"
+        },
+        {
+            "text": "What music did you enjoy playing?",
+            "next": "music_mozart"
+        },
+        {
+            "text": "Return to music",
+            "next": "music"
+        }
+    ]
+},
          "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
