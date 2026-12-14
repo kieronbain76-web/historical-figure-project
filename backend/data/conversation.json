@@ -29,7 +29,7 @@
                 {
                     "text": "What did you do before becoming famous?",
                     "next": "patent_office"
-                }
+                },
             {
     "text": "What role did music play in your life?",
     "next": "music"
