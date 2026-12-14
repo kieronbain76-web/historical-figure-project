@@ -361,6 +361,31 @@
         }
     ]
 },
+        "artefact_violin": {
+    "dialogue": "The violin was a lifelong companion to me. I began learning as a child and continued playing throughout my adult life. Music, particularly the works of Mozart, became an important source of enjoyment and remained part of my life alongside my scientific work.",
+    "choices": [
+        {
+            "text": "When did you start playing the violin?",
+            "next": "violin_childhood"
+        },
+        {
+            "text": "Why was music important to you?",
+            "next": "music_importance"
+        },
+        {
+            "text": "What music did you enjoy playing?",
+            "next": "music_mozart"
+        },
+        {
+            "text": "Return to artefacts",
+            "next": "artefacts"
+        },
+        {
+            "text": "Return to main topics",
+            "next": "start"
+        }
+    ]
+},
          "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
