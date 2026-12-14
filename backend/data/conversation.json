@@ -340,6 +340,27 @@
         }
     ]
 },
+        "music_importance": {
+    "dialogue": "Music became a lasting part of my life. Playing the violin gave me enjoyment and a way to step away from scientific work. I often played with friends and continued making music throughout my life, even as my scientific career became increasingly demanding.",
+    "choices": [
+        {
+            "text": "What music did you enjoy playing?",
+            "next": "music_mozart"
+        },
+        {
+            "text": "When did you start playing the violin?",
+            "next": "violin_childhood"
+        },
+        {
+            "text": "Return to music",
+            "next": "music"
+        },
+        {
+            "text": "Return to personal life",
+            "next": "personal_life"
+        }
+    ]
+},
          "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
