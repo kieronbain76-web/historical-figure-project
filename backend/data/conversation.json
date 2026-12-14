@@ -301,7 +301,28 @@
         }
     ]
 },
-          "discoveries": {
+         "music": {
+    "dialogue": "Music was an important part of my life from childhood. I began learning the violin when I was young, and over time I developed a particular love for the music of Mozart. Playing music became something I continued throughout much of my life.",
+    "choices": [
+        {
+            "text": "When did you start playing the violin?",
+            "next": "violin_childhood"
+        },
+        {
+            "text": "Why was music so important to you?",
+            "next": "music_importance"
+        },
+        {
+            "text": "What music did you enjoy playing?",
+            "next": "music_mozart"
+        },
+        {
+            "text": "Return to personal life",
+            "next": "personal_life"
+        }
+    ]
+},
+         "discoveries": {
             "dialogue": "Science often begins by questioning what everyone else takes for granted. Which of my discoveries interests you?",
             "choices": [
                 {
